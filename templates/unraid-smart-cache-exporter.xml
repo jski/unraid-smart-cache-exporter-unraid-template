@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>unraid-smart-cache-exporter</Name>
+  <Repository>ghcr.io/jski/unraid-smart-cache-exporter:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jski/unraid-smart-cache-exporter/issues</Support>
+  <Project>https://github.com/jski/unraid-smart-cache-exporter</Project>
+  <Overview>A lightweight exporter that reads Unraid SMART cache and disk lifecycle signals without running smartctl directly.</Overview>
+  <Category>Tools:Status</Category>
+  <WebUI>http://[IP]:[PORT:9903]/metrics</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jski/unraid-smart-cache-exporter-unraid-template/main/templates/unraid-smart-cache-exporter.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/jski/unraid-smart-cache-exporter-unraid-template/main/icons/unraid-smart-cache-exporter.svg</Icon>
+
+  <Config Name="Web UI Port" Target="9903" Default="9903" Mode="tcp" Description="Exporter HTTP port" Type="Port" Display="always" Required="true" Mask="false">9903</Config>
+
+  <Config Name="SMART_DIR" Target="SMART_DIR" Default="/var/local/emhttp/smart" Mode="" Description="Path to Unraid SMART cache directory." Type="Variable" Display="always" Required="true" Mask="false">/var/local/emhttp/smart</Config>
+  <Config Name="DISKS_INI" Target="DISKS_INI" Default="/var/local/emhttp/disks.ini" Mode="" Description="Path to Unraid disk metadata INI file." Type="Variable" Display="always" Required="true" Mask="false">/var/local/emhttp/disks.ini</Config>
+  <Config Name="SYSLOG_PATH" Target="SYSLOG_PATH" Default="/var/log/syslog" Mode="" Description="Path to Unraid syslog file used for lifecycle event parsing." Type="Variable" Display="always" Required="true" Mask="false">/var/log/syslog</Config>
+  <Config Name="STATE_PATH" Target="STATE_PATH" Default="/var/lib/unraid-smart-cache-exporter/state.json" Mode="" Description="Persistent state file for cursor and counters." Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/unraid-smart-cache-exporter/state.json</Config>
+  <Config Name="SYSLOG_INITIAL_TAIL_BYTES" Target="SYSLOG_INITIAL_TAIL_BYTES" Default="4194304" Mode="" Description="Initial syslog bytes to inspect on cold start." Type="Variable" Display="advanced" Required="false" Mask="false">4194304</Config>
+  <Config Name="EXCLUDE_NON_PRESENT" Target="EXCLUDE_NON_PRESENT" Default="true" Mode="" Description="Set true to omit DISK_NP and empty-device slots from metrics." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="SMART cache mount" Target="/var/local/emhttp/smart" Default="/var/local/emhttp/smart" Mode="ro" Description="Mount Unraid SMART cache directory." Type="Path" Display="always" Required="true" Mask="false">/var/local/emhttp/smart</Config>
+  <Config Name="disks.ini mount" Target="/var/local/emhttp/disks.ini" Default="/var/local/emhttp/disks.ini" Mode="ro" Description="Mount Unraid disks.ini file." Type="Path" Display="always" Required="true" Mask="false">/var/local/emhttp/disks.ini</Config>
+  <Config Name="syslog mount" Target="/var/log/syslog" Default="/var/log/syslog" Mode="ro" Description="Mount Unraid syslog file." Type="Path" Display="always" Required="true" Mask="false">/var/log/syslog</Config>
+  <Config Name="state dir mount" Target="/var/lib/unraid-smart-cache-exporter" Default="/mnt/user/appdata/unraid-smart-cache-exporter" Mode="rw" Description="Persistent state directory for cursor/counters." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/unraid-smart-cache-exporter</Config>
+  <Config Name="host TZ mount" Target="/host/etc/TZ" Default="/etc/TZ" Mode="ro" Description="Optional host timezone file for timestamp parsing." Type="Path" Display="advanced" Required="false" Mask="false">/etc/TZ</Config>
+  <Config Name="host localtime mount" Target="/host/etc/localtime" Default="/etc/localtime" Mode="ro" Description="Optional host localtime for timestamp parsing fallback." Type="Path" Display="advanced" Required="false" Mask="false">/etc/localtime</Config>
+</Container>
