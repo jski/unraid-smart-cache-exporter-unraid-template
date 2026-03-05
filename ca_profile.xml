@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/jski/unraid-smart-cache-exporter-unraid-template/main/icons/unraid-smart-cache-exporter.svg</Icon>
+  <Profile>
+    Maintained by jski. This repository publishes Unraid Community Applications template metadata and icons for unraid-smart-cache-exporter.
+  </Profile>
+  <DonateText>Feedback and bug reports are preferred via GitHub issues.</DonateText>
+  <DonateLink>https://github.com/jski/unraid-smart-cache-exporter/issues</DonateLink>
+</Maintainer>
